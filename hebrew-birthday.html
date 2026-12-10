@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>יום הולדת עברי: מתי יום ההולדת העברי שלי? | FizzleKit</title>
+  <meta name="description" content="מחשבון יום הולדת עברי: הכניסו תאריך לידה לועזי וקבלו את התאריך העברי ואת חמשת ימי ההולדת העבריים הבאים בתאריך לועזי. חינם, בלי הרשמה.">
+  <style>
+    body{margin:0;background:#fffaf0;color:#222;font:18px/1.6 system-ui,-apple-system,sans-serif}
+    main{max-width:640px;margin:0 auto;padding:24px 16px}
+    h1{font-size:28px;margin:0 0 4px} h2{font-size:20px;margin:28px 0 8px}
+    input{font-size:18px;padding:8px;border:2px solid #f4a;border-radius:8px;margin:4px 0}
+    .big{background:#fff;border:1px solid #eee;border-radius:12px;padding:16px;text-align:center;margin-top:12px}
+    .big b{display:block;font-size:30px;color:#c0397a}
+    ol{padding-inline-start:24px} li{margin:4px 0}
+    footer{margin-top:28px;font-size:13px;color:#888}
+  </style>
+</head>
+<body>
+<main>
+  <h1>יום הולדת עברי</h1>
+  <p>מה התאריך העברי של יום ההולדת שלכם, ומתי הוא יחול בלוח הלועזי בשנים הקרובות.</p>
+  <label for="b-in">תאריך לידה (לועזי)</label><br>
+  <input type="date" id="b-in" value="2000-01-01">
+  <div class="big" id="b-heb" aria-live="polite"></div>
+  <h2>ימי ההולדת העבריים הבאים</h2>
+  <ol id="b-list"></ol>
+  <h2>איך זה מחושב</h2>
+  <ul style="font-size:15px;color:#555">
+    <li>נולדתם בשעות הלילה אחרי השקיעה? היום העברי מתחלף בשקיעה, ולכן התאריך העברי שלכם עשוי להיות היום שאחרי. כאן החישוב לפי חצות.</li>
+    <li>נולדתם באדר בשנה רגילה: בשנה מעוברת מוצג אדר ב׳. נולדתם באדר א׳ או ב׳ בשנה מעוברת: בשנה רגילה מוצג אדר.</li>
+    <li>נולדתם ב-30 בחשוון או בכסלו: בשנה שאין בה יום 30 מוצג יום 29. יש מנהגים אחרים, ושאלות הלכתיות שאלו רב.</li>
+  </ul>
+  <footer>החישוב מתבצע בדפדפן שלכם. שום דבר לא נשלח ולא נשמר. FizzleKit.</footer>
+</main>
+<script src="hebdate.js"></script>
+<script src="birthday.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const heDate = new Intl.DateTimeFormat('he-IL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  function run() {
+    const v = $('b-in').value; $('b-list').innerHTML = '';
+    if (!v) { $('b-heb').textContent = ''; return; }
+    const [y, m, d] = v.split('-').map(Number);
+    const birth = new Date(y, m - 1, d);
+    const h = hebdate.toHebrew(birth);
+    $('b-heb').innerHTML = '<b>' + h.letters + '</b>' + h.text;
+    for (const r of hebbirthday.nextBirthdays(birth, new Date(), 5)) {
+      const li = document.createElement('li');
+      li.textContent = heDate.format(r.date) + ' (גיל ' + r.age + ')';
+      $('b-list').appendChild(li);
+    }
+  }
+  $('b-in').addEventListener('input', run); run();
+</script>
+</body>
+</html>
